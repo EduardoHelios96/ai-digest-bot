@@ -1,0 +1,21 @@
+name: Resumen diario IA
+
+on:
+  schedule:
+    # Dubái es UTC+4 todo el año; 08:05 UTC = 12:05 PM hora local.
+    # Se usa :05 para evitar retrasos de cola en punto.
+    - cron: "5 8 * * *"
+  workflow_dispatch: # Habilita ejecución manual para probar
+
+jobs:
+  send-digest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Enviar resumen por Telegram
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 digest.py
